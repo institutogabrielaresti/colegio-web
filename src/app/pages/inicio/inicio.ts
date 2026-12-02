@@ -18,7 +18,6 @@ export class InicioComponent {
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly heroImage = 'assets/Edificio_IGA.webp';
   readonly mostrarInscripciones = false;
   readonly bannerImage = 'assets/fondo-inscripciones.webp';
 

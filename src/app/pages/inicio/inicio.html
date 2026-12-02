@@ -23,97 +23,68 @@
 }
 
 
-<!-- ========================= -->
-<!-- HERO -->
-<!-- ========================= -->
-<section class="hero"
-  [style.background-image]="'url(' + heroImage + ')'">
-
-  <div class="hero-contenido fade-in">
-
-    <h1>Instituto Gabriel Aresti</h1>
-    <p>Calidad • Superación • Excelencia</p>
-
-    <a routerLink="/nosotros" class="hero-btn">
-      Conoce más
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- ========================= -->
-<!-- ALIANZAS -->
-<!-- ========================= -->
-<section class="alianzas">
-
-  <h2>Alianzas Educativas</h2>
-
-  <button type="button" class="pausa-alianzas" (click)="alianzasEnPausa = !alianzasEnPausa">
-    {{ alianzasEnPausa ? 'Reproducir alianzas' : 'Pausar alianzas' }}
-  </button>
-  <div class="logos-container" [class.en-pausa]="alianzasEnPausa">
-
-    <div class="logos-slider">
-
-      <img src="assets/alianzas/unitec.jpg" alt="Universidad Unitec" loading="lazy">
-      <img src="assets/alianzas/uerre.png" alt="Universidad U-ERRE" loading="lazy">
-      <img src="assets/alianzas/uinter.png" alt="Universidad Uinter" loading="lazy">
-      <img src="assets/alianzas/tecmilenio.png" alt="Tec Milenio" loading="lazy">
-      <img src="assets/alianzas/sep.jpg" alt="Secretaría de Educación Pública" loading="lazy">
-      <img src="assets/alianzas/estantemagico.png" alt="Estante Mágico" loading="lazy">
-      <img src="assets/alianzas/mcmilan.png" alt="Mc Milan" loading="lazy">
-      <img src="assets/alianzas/edelvives.png" alt="Editorial Edelvives" loading="lazy">
-      <img src="assets/alianzas/larousse.png" alt="Editorial Larousse" loading="lazy">
-
-      <!-- duplicados para efecto infinito -->
-      <img src="assets/alianzas/unitec.jpg" alt="" loading="lazy">
-      <img src="assets/alianzas/uerre.png" alt="" loading="lazy">
-      <img src="assets/alianzas/uinter.png" alt="" loading="lazy">
-      <img src="assets/alianzas/tecmilenio.png" alt="" loading="lazy">
-      <img src="assets/alianzas/sep.jpg" alt="" loading="lazy">
-      <img src="assets/alianzas/estantemagico.png" alt="" loading="lazy">
-      <img src="assets/alianzas/mcmilan.png" alt="" loading="lazy">
-      <img src="assets/alianzas/edelvives.png" alt="" loading="lazy">
-      <img src="assets/alianzas/larousse.png" alt="" loading="lazy">
-
+<section class="hero marco" aria-labelledby="titulo-inicio">
+  <div class="hero-contenido">
+    <p class="hero-lema">Calidad · Superación · Excelencia</p>
+    <h1 id="titulo-inicio">Instituto Gabriel Aresti</h1>
+    <p class="hero-intro">Preescolar, primaria y secundaria en Guadalupe, Nuevo León.</p>
+    <div class="hero-acciones">
+      <a routerLink="/contacto" class="boton boton-dorado">Solicitar informes</a>
+      <a routerLink="/nosotros" class="boton boton-claro">Conoce más</a>
     </div>
-
   </div>
-
+  <picture class="hero-foto-marco">
+    <source media="(max-width: 480px)" srcset="assets/Edificio_IGA-560.webp" width="560" height="387" />
+    <img class="hero-foto" src="assets/Edificio_IGA.webp" width="724" height="500"
+      fetchpriority="high" alt="Fachada del Instituto Gabriel Aresti" />
+  </picture>
 </section>
 
+<section class="oferta marco bloque" aria-labelledby="titulo-oferta">
+  <h2 id="titulo-oferta">Oferta educativa</h2>
+  <div class="tarjetas-grid">
+    <article class="card">
+      <h3>Preescolar</h3>
+      <p>Desarrollo social, creatividad y aprendizaje a través del juego.</p>
+    </article>
+    <article class="card">
+      <h3>Primaria</h3>
+      <p>Formación académica con valores y disciplina.</p>
+    </article>
+    <article class="card">
+      <h3>Secundaria</h3>
+      <p>Preparación académica, tecnológica y crecimiento personal.</p>
+    </article>
+  </div>
+  <a routerLink="/contacto" class="enlace-destacado">Solicitar informes sobre los niveles educativos</a>
+</section>
 
-<!-- ========================= -->
-<!-- POR QUÉ ELEGIRNOS -->
-<!-- ========================= -->
-<section class="porque fade-in">
+<section class="porque marco bloque">
 
   <h2>¿Por qué elegirnos?</h2>
 
   <div class="porque-grid">
 
     <div class="porque-card">
-      <div class="icono">👩‍🏫</div>
+      <div class="icono" aria-hidden="true">👩‍🏫</div>
       <h3>Docentes Calificados</h3>
       <p>Personal altamente capacitado y comprometido con la educación.</p>
     </div>
 
     <div class="porque-card">
-      <div class="icono">🏫</div>
+      <div class="icono" aria-hidden="true">🏫</div>
       <h3>Amplias Instalaciones</h3>
       <p>Espacios adecuados para el aprendizaje y desarrollo integral.</p>
     </div>
 
     <div class="porque-card">
-      <div class="icono">💻</div>
+      <div class="icono" aria-hidden="true">💻</div>
       <h3>Tecnología Educativa</h3>
       <p>Herramientas digitales que fortalecen el proceso educativo.</p>
     </div>
 
     <div class="porque-card">
-      <div class="icono">🎯</div>
+      <div class="icono" aria-hidden="true">🎯</div>
       <h3>Formación Integral</h3>
       <p>Educación basada en valores, disciplina y excelencia.</p>
     </div>
@@ -123,11 +94,10 @@
 </section>
 
 
-<!-- ========================= -->
-<!-- OFERTA EDUCATIVA -->
-<!-- ========================= -->
-<section class="info fade-in" aria-label="Oferta educativa">
+<section class="info marco bloque" aria-labelledby="vida-escolar">
 
+  <h2 id="vida-escolar">Vida escolar</h2>
+  <div class="tarjetas-grid">
   <div class="card">
     <h3>Educación de Calidad</h3>
     <p>Formación académica con valores y excelencia.</p>
@@ -143,16 +113,64 @@
     <p>Un entorno educativo seguro y colaborativo.</p>
   </div>
 
+  </div>
 </section>
 
 
-<!-- ========================= -->
-<!-- NOTICIAS DINÁMICAS -->
-<!-- ========================= -->
-<section class="noticias">
+<section class="alianzas marco bloque" aria-labelledby="titulo-alianzas">
+  <div class="cabecera-alianzas">
+
+  <h2 id="titulo-alianzas">Alianzas educativas</h2>
+
+  <button type="button" class="pausa-alianzas" (click)="alianzasEnPausa = !alianzasEnPausa">
+    {{ alianzasEnPausa ? 'Reproducir alianzas' : 'Pausar alianzas' }}
+  </button>
+  </div>
+  <div class="logos-container" [class.en-pausa]="alianzasEnPausa">
+
+    <div class="logos-slider">
+
+      <img src="assets/alianzas/unitec.jpg" alt="Universidad Unitec" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/uerre.png" alt="Universidad U-ERRE" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/uinter.png" alt="Universidad Uinter" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/tecmilenio.png" alt="Tec Milenio" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/sep.jpg" alt="Secretaría de Educación Pública" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/estantemagico.png" alt="Estante Mágico" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/mcmilan.png" alt="Mc Milan" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/edelvives.png" alt="Editorial Edelvives" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/larousse.png" alt="Editorial Larousse" loading="lazy" decoding="async" width="116" height="54">
+
+      <!-- duplicados para efecto infinito -->
+      <img src="assets/alianzas/unitec.jpg" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/uerre.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/uinter.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/tecmilenio.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/sep.jpg" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/estantemagico.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/mcmilan.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/edelvives.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+      <img src="assets/alianzas/larousse.png" alt="" loading="lazy" decoding="async" width="116" height="54">
+
+    </div>
+
+  </div>
+
+  <aside class="tecnologia" aria-label="Tecnología educativa">
+    <div>
+      <h3>Tecnología educativa</h3>
+      <p>El Instituto integra Google for Education.</p>
+    </div>
+    <a href="https://edu.google.com/">
+      <img src="assets/alianzas/google-for-education.webp" width="454" height="56"
+        alt="Google for Education" loading="lazy" decoding="async" />
+    </a>
+  </aside>
+</section>
+
+<section class="noticias marco bloque">
 
 
-  <h2>Últimas Noticias</h2>
+  <h2>Últimas noticias</h2>
   @if (estadoNoticias === 'cargando') {
     <p role="status">Cargando noticias…</p>
   } @else if (estadoNoticias === 'error') {
