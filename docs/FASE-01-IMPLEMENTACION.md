@@ -37,6 +37,9 @@ Las métricas son de Angular CLI y los tamaños en disco de las imágenes se com
 - El correo se probó con respuestas simuladas. La sincronización se probó con ICS sintético y el sitio público se consultó solo por HTTP de lectura.
 - No existe objetivo de lint en el repositorio. Se conservó la configuración de Prettier y no se aplicó formato masivo.
 
+- Pages se verificó con `--dry-run`, que confirmó el artefacto, CNAME y 404 sin publicar. El builder emitió un aviso por `--no-silent` obsoleto.
+- Sin el secreto, `npm run sync-calendar` devolvió código 1 y conservó el hash del JSON. La búsqueda por patrones no encontró credenciales en el código actual ni en el artefacto de navegador.
+
 ## Decisiones y pendientes
 
 - La rama parte de `c35f424`. Antes de integrarla, reconciliar la configuración EmailJS institucional, el ocultamiento de inscripciones, OpenSheet, el JSON de eventos, las ediciones del menú y Prettier del checkout original. La rama conserva las variantes de `c35f424`.
