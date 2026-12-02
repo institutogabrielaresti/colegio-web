@@ -10,6 +10,9 @@ on:
       fecha:
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   actualizar:
     runs-on: ubuntu-latest
@@ -19,27 +22,24 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Actualizar JSON
+        env:
+          TITULO: ${{ inputs.titulo }}
+          DESCRIPCION: ${{ inputs.descripcion }}
+          FECHA: ${{ inputs.fecha }}
         run: |
-          FILE="src/assets/noticias.json"
-
-          echo "Leyendo archivo..."
-
-          CONTENT=$(cat $FILE)
-
-          NUEVA='{"titulo":"${{ github.event.inputs.titulo }}","descripcion":"${{ github.event.inputs.descripcion }}","fecha":"${{ github.event.inputs.fecha }}"}'
-
-          jq ".noticias |= [ $NUEVA ] + ." $FILE > temp.json
-
-          mv temp.json $FILE
+          set -eu
+          file=src/assets/noticias.json
+          jq --arg titulo "$TITULO" --arg descripcion "$DESCRIPCION" --arg fecha "$FECHA" \
+            '.noticias |= [{titulo: $titulo, descripcion: $descripcion, fecha: $fecha}] + .' \
+            "$file" > "$file.tmp"
+          mv "$file.tmp" "$file"
 
       - name: Commit cambios
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
 
-          git add .
-          git commit -m "Nueva noticia desde admin"
+          git add src/assets/noticias.json
+          git commit -m "Nueva noticia en JSON histórico"
 
           git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
