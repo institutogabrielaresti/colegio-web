@@ -1,5 +1,7 @@
 # Fase 02 · Validación
 
+La publicación y la serie final de Lighthouse se documentan en el [informe de cierre](FASE-02-CIERRE.md). Los resultados de abajo corresponden a la preparación del candidato.
+
 ## Pruebas del candidato
 
 - `npm ci`, build de producción con cinco rutas prerenderizadas, 13 pruebas Angular, 2 pruebas del parser ICS, TypeScript y `git diff --check` aprobados.
