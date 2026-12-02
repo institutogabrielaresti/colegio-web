@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { CommonModule } from '@angular/common';
 
@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./contacto.css']
 })
 export class ContactoComponent {
+  private readonly vista = inject(ChangeDetectorRef);
 
   nombre = '';
   email = '';
@@ -21,16 +22,21 @@ export class ContactoComponent {
   enviando = false;
   enviado = false;
 
-  enviarFormulario() {
+  errorEnvio = false;
+
+  enviarFormulario(formulario: NgForm) {
+    if (formulario.invalid || this.enviando || !this.nombre.trim() || !this.mensaje.trim()) return;
+    this.enviado = false;
+    this.errorEnvio = false;
 
     this.enviando = true;
 
     const templateParams = {
-      from_name: this.nombre,
+      from_name: this.nombre.trim(),
       from_email: this.email,
       telefono: this.telefono,
       nivel: this.nivel,
-      message: this.mensaje
+      message: this.mensaje.trim()
     };
 
     emailjs.send(
@@ -44,20 +50,17 @@ export class ContactoComponent {
       this.enviando = false;
       this.enviado = true;
 
-      this.nombre = '';
-      this.email = '';
-      this.telefono = '';
-      this.nivel = '';
-      this.mensaje = '';
+      formulario.resetForm({ nombre: '', email: '', telefono: '', nivel: '', mensaje: '' });
+      this.vista.markForCheck();
 
     })
-    .catch(error => {
+    .catch(() => {
 
-      console.error('Error enviando correo:', error);
 
       this.enviando = false;
 
-      alert('Hubo un error al enviar el mensaje');
+      this.errorEnvio = true;
+      this.vista.markForCheck();
 
     });
 

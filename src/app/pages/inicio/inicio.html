@@ -2,7 +2,7 @@
 <!-- INSCRIPCIONES -->
 <!-- ========================= -->
 <section class="cta-inscripciones"
-  [ngStyle]="{'background-image': 'url(' + bannerImage + ')'}">
+  [style.background-image]="'url(' + bannerImage + ')'">
 
   <div class="cta-contenido">
 
@@ -48,7 +48,10 @@
 
   <h2>Alianzas Educativas</h2>
 
-  <div class="logos-container">
+  <button type="button" class="pausa-alianzas" (click)="alianzasEnPausa = !alianzasEnPausa">
+    {{ alianzasEnPausa ? 'Reproducir alianzas' : 'Pausar alianzas' }}
+  </button>
+  <div class="logos-container" [class.en-pausa]="alianzasEnPausa">
 
     <div class="logos-slider">
 
@@ -121,7 +124,7 @@
 <!-- ========================= -->
 <!-- OFERTA EDUCATIVA -->
 <!-- ========================= -->
-<section class="info fade-in">
+<section class="info fade-in" aria-label="Oferta educativa">
 
   <div class="card">
     <h3>Educación de Calidad</h3>
@@ -146,23 +149,23 @@
 <!-- ========================= -->
 <section class="noticias">
 
+
   <h2>Últimas Noticias</h2>
-
-  <div class="noticias-grid">
-
-    <div class="noticia-card"
-         *ngFor="let noticia of noticias">
-
-      <h3>{{ noticia.titulo }}</h3>
-
-      <p>{{ noticia.descripcion }}</p>
-
-      <span class="fecha">
-        {{ noticia.fecha | date:'dd MMM yyyy' }}
-      </span>
-
+  @if (estadoNoticias === 'cargando') {
+    <p role="status">Cargando noticias…</p>
+  } @else if (estadoNoticias === 'error') {
+    <p role="status">Las noticias no están disponibles en este momento.</p>
+  } @else if (noticias.length === 0) {
+    <p role="status">Aún no hay noticias publicadas.</p>
+  } @else {
+    <div class="noticias-grid">
+      @for (noticia of noticias; track $index) {
+        <article class="noticia-card">
+          <h3>{{ noticia.titulo }}</h3>
+          <p>{{ noticia.descripcion }}</p>
+          <time class="fecha" [attr.datetime]="noticia.fecha">{{ noticia.fechaVisible }}</time>
+        </article>
+      }
     </div>
-
-  </div>
-
+  }
 </section>

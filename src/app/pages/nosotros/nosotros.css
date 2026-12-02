@@ -166,20 +166,21 @@
   text-align:center;
 }
 
-.indicadores span{
+.indicadores button{
   display:inline-block;
-  width:12px;
-  height:12px;
-  margin:0 5px;
-  background:rgba(255,255,255,.6);
+  width:24px;
+  height:24px;
+  border: 5px solid transparent;
+  background-clip: padding-box;
+  margin:0 2px;
+  background-color:#fff;
   border-radius:50%;
   cursor:pointer;
   transition:.3s;
 }
 
-.indicadores span.activo{
-  background:var(--color-secundario);
-  transform:scale(1.2);
+.indicadores button.activo{
+  background-color:#ffd152;
 }
 
 
@@ -187,24 +188,17 @@
 /* LIGHTBOX ZOOM */
 /* ========================= */
 
-.lightbox{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.9);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  z-index:2000;
-  animation:fadeIn .3s ease;
-}
 
-.imagen-zoom{
-  max-width:90%;
-  max-height:90%;
-  border-radius:12px;
-  animation:zoomIn .3s ease;
+.abrir-imagen { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.abrir-imagen:focus-visible { outline-offset: -6px; outline-color: #fff; }
+.pausa-galeria, .cerrar-imagen {
+  color: #fff; background: #1f3a56; border: 1px solid #fff;
+  border-radius: 6px; padding: 6px 10px; min-height: 32px; cursor: pointer;
 }
-
+.pausa-galeria { position: absolute; top: 10px; right: 10px; }
+.lightbox { border: 0; border-radius: 14px; padding: 12px; max-width: 92vw; max-height: 90dvh; }
+.lightbox::backdrop { background: #000c; }
+.imagen-zoom { display: block; max-width: 100%; max-height: 76dvh; margin-top: 8px; }
 @keyframes fadeIn{
   from{opacity:0}
   to{opacity:1}

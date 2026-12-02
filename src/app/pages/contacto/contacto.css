@@ -20,7 +20,7 @@
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
-.formulario h2 {
+.formulario h1 {
   margin-bottom: 20px;
   color: var(--color-primario);
 }
@@ -31,10 +31,12 @@ form {
   gap: 15px;
 }
 
-input, textarea {
+input, textarea, select {
+  box-sizing: border-box;
+  width: 100%;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid #757575;
   font-size: 14px;
 }
 
@@ -78,7 +80,7 @@ button:hover {
   bottom:15px;
   right:15px;
 
-  background:#34a853;
+  background:#237238;
 
   color:white;
 
@@ -100,7 +102,7 @@ button:hover {
 
 .btn-maps:hover{
 
-  background:#2c8c46;
+  background:#19592b;
 
   transform:translateY(-2px);
 
@@ -123,9 +125,10 @@ button:hover {
   box-shadow: 0 6px 20px rgba(0,0,0,0.05);
 }
 
-.info-item h4 {
+.info-item h2 {
   margin-bottom: 10px;
-  color: var(--color-secundario);
+  color: var(--color-primario);
+  font-size: 1rem;
 }
 
 /* RESPONSIVE */
@@ -143,3 +146,6 @@ button:hover {
     grid-template-columns: 1fr;
   }
 }
+label { font-weight: bold; color: var(--color-primario); margin-bottom: -9px; }
+button:disabled { opacity: .55; cursor: default; transform: none; }
+.mensaje-error { color: #8b1717; }

@@ -241,3 +241,10 @@
 @media(max-width:600px){
   .info{grid-template-columns:1fr}
 }
+.logos-container.en-pausa .logos-slider { animation-play-state: paused; }
+.pausa-alianzas { color: #fff; background: #1f3a56; border: 0; border-radius: 6px; padding: 7px 12px; min-height: 32px; margin-bottom: 12px; cursor: pointer; }
+.noticia-card { overflow-wrap: anywhere; }
+.noticia-card p { white-space: pre-line; }
+@media (prefers-reduced-motion: reduce) {
+  .pausa-alianzas { display: none; }
+}

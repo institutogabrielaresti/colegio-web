@@ -57,3 +57,16 @@ router-outlet + * {
   opacity: 1;
   transform: translateY(0);
 }
+
+
+:focus-visible { outline: 3px solid #0c67a3; outline-offset: 3px; }
+.navbar > :focus-visible, .navbar .menu > li > :focus-visible { outline-color: #fff; }
+.salto-contenido { position: fixed; top: 8px; left: 8px; z-index: 1500; padding: 10px; background: #fff; }
+.salto-contenido:not(:focus) { clip-path: inset(50%); }
+#contenido { scroll-margin-top: 110px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .logos-slider { transform: none; flex-wrap: wrap; justify-content: center; }
+  .logos-slider img[alt=""] { display: none; }
+}

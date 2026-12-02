@@ -15,29 +15,30 @@ export class NosotrosComponent implements OnInit, OnDestroy {
 
   imagenSeleccionada: string | null = null;
   currentIndex = 0;
-  private intervaloId: any;
+  private intervaloId: ReturnType<typeof setInterval> | undefined;
+  enPausa = true;
 
   galeria: string[] = [
-    'assets/galeria/imagen1.png',
-    'assets/galeria/imagen2.png',
-    'assets/galeria/imagen3.png',
-    'assets/galeria/imagen4.png',
-    'assets/galeria/imagen5.png'
+    'assets/galeria/imagen1.webp',
+    'assets/galeria/imagen2.webp',
+    'assets/galeria/imagen3.webp',
+    'assets/galeria/imagen4.webp',
+    'assets/galeria/imagen5.webp'
   ];
 
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
+    if (isPlatformBrowser(this.platformId) && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       this.iniciarCarrusel();
     }
   }
 
   ngOnDestroy(): void {
-    if (this.intervaloId) {
-      clearInterval(this.intervaloId);
-    }
+    this.pausar();
   }
 
   iniciarCarrusel(): void {
+    if (this.intervaloId !== undefined) return;
+    this.enPausa = false;
     this.intervaloId = setInterval(() => {
       this.currentIndex =
         (this.currentIndex + 1) % this.galeria.length;
@@ -62,11 +63,16 @@ export class NosotrosComponent implements OnInit, OnDestroy {
     this.currentIndex = index;
   }
 
-  abrirImagen(img: string): void {
-    this.imagenSeleccionada = img;
+
+  pausar(): void {
+    clearInterval(this.intervaloId);
+    this.intervaloId = undefined;
+    this.enPausa = true;
   }
 
-  cerrarImagen(): void {
-    this.imagenSeleccionada = null;
+  abrirImagen(img: string, dialogo: HTMLDialogElement): void {
+    this.pausar();
+    this.imagenSeleccionada = img;
+    dialogo.showModal();
   }
 }

@@ -1,118 +1,49 @@
-import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectorRef, Component, DestroyRef, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { hojaNoticias } from './fuente-noticias';
+import { Noticia, procesarNoticias } from './noticias';
 
 @Component({
   selector: 'app-inicio',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink],
   templateUrl: './inicio.html',
-  styleUrls: ['./inicio.css']
+  styleUrl: './inicio.css',
 })
-export class InicioComponent implements OnInit {
+export class InicioComponent {
+  private readonly vista = inject(ChangeDetectorRef);
+  private readonly http = inject(HttpClient);
+  private readonly destroyRef = inject(DestroyRef);
 
-  private platformId = inject(PLATFORM_ID);
-  private cd = inject(ChangeDetectorRef);
+  readonly heroImage = 'assets/Edificio_IGA.webp';
+  readonly bannerImage = 'assets/fondo-inscripciones.webp';
 
-  heroImage = 'assets/Edificio_IGA.png';
-  bannerImage = 'assets/fondo-inscripciones.png';
+  alianzasEnPausa = false;
+  noticias: Noticia[] = [];
+  estadoNoticias: 'cargando' | 'lista' | 'error' = 'cargando';
 
-  noticias: any[] = [];
+  constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
-  constructor(private http: HttpClient) {}
-
-  alumnos = 0;
-  docentes = 0;
-  experiencia = 0;
-
-  ngOnInit(): void {
-
-    if (isPlatformBrowser(this.platformId)) {
-      this.animarContadores();
-    }
-
-    this.cargarNoticias(); // ✅ ahora sí se usa Google Sheets
-  }
-
-  /* ========================= */
-  /* CONTADORES */
-  /* ========================= */
-
-  animarContadores() {
-
-    const intervalo = setInterval(() => {
-
-      if (this.alumnos < 500) this.alumnos += 10;
-      if (this.docentes < 35) this.docentes += 1;
-      if (this.experiencia < 15) this.experiencia += 1;
-
-      this.cd.detectChanges();
-
-      if (
-        this.alumnos >= 500 &&
-        this.docentes >= 35 &&
-        this.experiencia >= 15
-      ) {
-        clearInterval(intervalo);
-      }
-
-    }, 40);
-  }
-
-  /* ========================= */
-  /* NOTICIAS DESDE GOOGLE SHEETS */
-  /* ========================= */
-
- cargarNoticias() {
-
-  const sheetURL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTfVCF1FS_NG3zOHxsJUNu7X0g17O0GMzzDoVwTzLeZy6hK8OKQ54QMV5fRHK9D4YrTf2vgmlq-QJSs/pub?output=csv';
-
-  const url = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(sheetURL);
-
-  this.http.get(url, { responseType: 'text' })
-    .subscribe({
-      next: (data) => {
-
-        const filas = data.split('\n').slice(1);
-
-        const noticiasParseadas = filas
-          .map(fila => {
-
-            // 🔥 Manejo más seguro de CSV
-            const columnas = fila.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-
-            return {
-              titulo: columnas[0]?.replace(/"/g, '').trim(),
-              descripcion: columnas[1]?.replace(/"/g, '').trim(),
-              fecha: columnas[2]?.replace(/"/g, '').trim()
-            };
-
-          })
-          .filter(n => n.titulo && n.descripcion && n.fecha);
-
-        this.noticias = noticiasParseadas
-          .sort((a, b) =>
-            new Date(b.fecha).getTime() - new Date(a.fecha).getTime()
-          )
-          .slice(0, 3);
-
+    this.http.get(hojaNoticias + '?output=csv', {
+      responseType: 'text',
+      timeout: 10000,
+    }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (datos) => {
+        try {
+          this.noticias = procesarNoticias(datos);
+          this.estadoNoticias = 'lista';
+        } catch {
+          this.estadoNoticias = 'error';
+        }
+        this.vista.markForCheck();
       },
-
-      error: (err) => {
-        console.error('Error cargando noticias:', err);
-
-        // fallback para que no se rompa la UI
-        this.noticias = [
-          {
-            titulo: 'Información no disponible',
-            descripcion: 'No se pudieron cargar las noticias en este momento.',
-            fecha: ''
-          }
-        ];
-      }
+      error: () => {
+        this.estadoNoticias = 'error';
+        this.vista.markForCheck();
+      },
     });
-
-}
-
+  }
 }

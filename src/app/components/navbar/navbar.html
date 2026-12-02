@@ -1,103 +1,66 @@
-<nav class="navbar" [class.scrolled]="scrolled">
-
-  <!-- LOGO CLICKEABLE -->
-  <a routerLink="/" class="logo-link">
-    <img
-      src="assets/nombrecolegio.png"
-      alt="Instituto Gabriel Aresti"
-      class="logo-navbar"
-    />
+<nav class="navbar" aria-label="Navegación principal" (keydown.escape)="cancelar($event, calendario, menu)">
+  <a routerLink="/" class="logo-link" (click)="cerrarMenu()">
+    <img src="assets/nombrecolegio.png" alt="Instituto Gabriel Aresti" class="logo-navbar" />
   </a>
+  <button #menu type="button" class="menu-btn" aria-label="Menú principal"
+    aria-controls="menu-principal" [attr.aria-expanded]="menuAbierto" (click)="toggleMenu()">☰</button>
 
-  <button class="menu-btn" (click)="toggleMenu()">
-    ☰
-  </button>
-
-  <ul class="menu" [class.abierto]="menuAbierto">
-
-    <li><a routerLink="/" (click)="cerrarMenu()">Inicio</a></li>
-    <li><a routerLink="/nosotros" (click)="cerrarMenu()">Nosotros</a></li>
-    <li><a routerLink="/contacto" (click)="cerrarMenu()">Contacto</a></li>
-    <!--<li><a routerLink="/calendario">Calendario</a></li>-->
-
-    <!-- CALENDARIO WIDGET -->
+  <ul id="menu-principal" class="menu" [class.abierto]="menuAbierto">
+    <li><a routerLink="/" routerLinkActive="activo" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a></li>
+    <li><a routerLink="/nosotros" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrarMenu()">Nosotros</a></li>
+    <li><a routerLink="/contacto" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrarMenu()">Contacto</a></li>
     <li class="calendario-item">
-
-      <button (click)="toggleCalendario()" class="calendario-btn">
-        Calendario
-        <span class="flecha">
-          {{ mostrarCalendario ? '▲' : '▼' }}
-        </span>
+      <button #calendario type="button" (click)="toggleCalendario()" class="calendario-btn"
+        [attr.aria-controls]="mostrarCalendario ? 'calendario-widget' : null"
+        [attr.aria-expanded]="mostrarCalendario">
+        Calendario <span class="flecha" aria-hidden="true">{{ mostrarCalendario ? '▲' : '▼' }}</span>
       </button>
-
       @if (mostrarCalendario) {
-
-        <div class="calendario-widget">
-
+        <div id="calendario-widget" class="calendario-widget" (scroll)="cerrarTooltip()">
           <div class="cal-header">
-            <button (click)="mesAnterior()">‹</button>
-            <h4>{{mesActual}} {{anioActual}}</h4>
-            <button (click)="mesSiguiente()">›</button>
+            <button type="button" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
+            <h2 aria-live="polite">{{ mesActual }}</h2>
+            <button type="button" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
           </div>
-
-          <!-- DIAS SEMANA -->
-          <div class="dias-semana">
-            <span>L</span>
-            <span>M</span>
-            <span>X</span>
-            <span>J</span>
-            <span>V</span>
-            <span>S</span>
-            <span>D</span>
+          <div class="cal-dias-semana" aria-hidden="true">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
           </div>
-
-          <!-- DIAS -->
-          <div class="grid">
-
-            @for (dia of dias; track dia) {
-
-              <div
-                class="dia"
-                [class.hoy]="esHoy(dia)"
-                [class.evento]="tieneEvento(dia)"
-                (mouseenter)="mostrarEvento(dia)"
-                (mouseleave)="eventoHover = null">
-
-                {{dia}}
-
-                @if (tieneEvento(dia)) {
-                  <span class="punto"></span>
-                }
-
-                @if (eventoHover?.dia === dia) {
-                  <div class="tooltip">
-                    {{eventoHover.titulo}}
-                  </div>
-                }
-
-              </div>
-
+          <div class="cal-grid">
+            @for (dia of dias; track $index) {
+              @if (dia === null) {
+                <span aria-hidden="true"></span>
+              } @else if (titulos(dia ?? 0); as titulosDia) {
+                <button type="button" class="cal-dia evento" [class.hoy]="esHoy(dia)"
+                  [attr.aria-current]="esHoy(dia) ? 'date' : null"
+                  [attr.aria-label]="dia + ' de ' + mesActual + ', ' + titulosDia.length + (titulosDia.length === 1 ? ' evento' : ' eventos')"
+                  [attr.aria-expanded]="diaActivo === dia"
+                  [attr.aria-describedby]="diaActivo === dia ? 'cal-eventos-dia' : null"
+                  (pointerenter)="entrar(dia, $event)" (pointerleave)="salir($event)"
+                  (pointerdown)="recordarPuntero($event)" (blur)="cerrarTooltip()"
+                  (click)="seleccionar(dia, $event)">
+                  {{ dia }}
+                  @if (diaActivo === dia) {
+                    <span id="cal-eventos-dia" class="cal-tooltip" role="tooltip"
+                      [style.left.px]="izquierda" [style.max-height.px]="espacio"
+                      [style.top.px]="debajo ? borde : null"
+                      [style.bottom.px]="debajo ? null : borde">
+                      @for (titulo of titulosDia; track $index) {
+                        <span>{{ titulo }}</span>
+                      }
+                    </span>
+                  }
+                </button>
+              } @else {
+                <span class="cal-dia" [class.hoy]="esHoy(dia)" [attr.aria-current]="esHoy(dia) ? 'date' : null">{{ dia }}</span>
+              }
             }
-
           </div>
-
-          <h5>Próximos eventos</h5>
-
-          @for (evento of eventos; track evento.fecha) {
-
-            <div class="evento-lista">
-              <span class="fecha">{{evento.fecha}}</span>
-              <p>{{evento.titulo}}</p>
-            </div>
-
+          @if (carga === 'cargando' || carga === 'error') {
+            <p class="cal-estado" role="status">{{ carga === 'cargando' ? 'Cargando eventos…' : 'Eventos no disponibles.' }}</p>
           }
-
+          <a class="cal-enlace" routerLink="/calendario" (click)="cerrarMenu()">Ver calendario escolar</a>
         </div>
-
       }
-
     </li>
-
   </ul>
-
 </nav>

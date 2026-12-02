@@ -46,58 +46,48 @@
     <!-- CARRUSEL DESLIZANTE -->
     <!-- ========================= -->
 
-    <div class="carrusel">
+    <div class="carrusel" role="region" aria-label="Galería de imágenes" (focusin)="$event.target !== pausaGaleria && pausar()">
 
       <div class="slides"
            [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
 
-        <div class="slide" *ngFor="let img of galeria">
-          <img
-            [src]="img"
-            alt="Imagen del colegio"
-            class="imagen-galeria"
-            (click)="abrirImagen(img)"
-          />
-        </div>
 
+        @for (img of galeria; track img; let i = $index) {
+          <div class="slide" [attr.inert]="i === currentIndex ? null : ''">
+            <button type="button" class="abrir-imagen" [attr.aria-label]="'Ampliar foto ' + (i + 1)"
+              (click)="abrirImagen(img, ampliacion)">
+              <img [src]="img" alt="" class="imagen-galeria" loading="lazy" />
+            </button>
+          </div>
+        }
       </div>
 
-      <!-- BOTONES -->
-
-      <button class="btn anterior" (click)="anterior()">❮</button>
-      <button class="btn siguiente" (click)="siguiente()">❯</button>
-
-      <!-- INDICADORES -->
+      <button type="button" class="btn anterior" aria-label="Foto anterior" (click)="anterior()">❮</button>
+      <button type="button" class="btn siguiente" aria-label="Foto siguiente" (click)="siguiente()">❯</button>
 
       <div class="indicadores">
-        <span
-          *ngFor="let img of galeria; let i = index"
-          [class.activo]="i === currentIndex"
-          (click)="irA(i)">
-        </span>
+        @for (img of galeria; track img; let i = $index) {
+          <button type="button" [class.activo]="i === currentIndex"
+            [attr.aria-current]="i === currentIndex ? 'true' : null"
+            [attr.aria-label]="'Ver foto ' + (i + 1)" (click)="irA(i)">
+          </button>
+        }
       </div>
-
+      <button #pausaGaleria type="button" class="pausa-galeria" (click)="enPausa ? iniciarCarrusel() : pausar()">
+        {{ enPausa ? 'Reproducir' : 'Pausar' }}
+      </button>
     </div>
 
   </div>
 
-  <!-- ========================= -->
-  <!-- LIGHTBOX ZOOM -->
-  <!-- ========================= -->
-
-  <div class="lightbox"
-       *ngIf="imagenSeleccionada"
-       (click)="cerrarImagen()">
-
-    <img
-      [src]="imagenSeleccionada"
-      alt="Imagen ampliada"
-      class="imagen-zoom"
-      (click)="$event.stopPropagation()"
-    />
-
-  </div>
-
+  <dialog #ampliacion class="lightbox" aria-label="Foto ampliada de la galería"
+    (click)="$event.target === ampliacion && ampliacion.close()"
+    (close)="imagenSeleccionada = null">
+    <button type="button" class="cerrar-imagen" (click)="ampliacion.close()" autofocus>Cerrar</button>
+    @if (imagenSeleccionada) {
+      <img [src]="imagenSeleccionada" alt="Foto del Instituto Gabriel Aresti" class="imagen-zoom" />
+    }
+  </dialog>
 
   <!-- MISIÓN Y VISIÓN -->
 
@@ -136,19 +126,19 @@
     <div class="equipo-grid">
 
       <div class="miembro">
-        <img src="assets/directivos/direccion.png" alt="Director">
+        <img loading="lazy" src="assets/directivos/direccion.png" alt="Director">
         <h3>Profra. Alma Virtudes Villarreal Garza</h3>
         <p class="cargo">Director General</p>
       </div>
 
       <div class="miembro">
-        <img src="assets/directivos/direcciongeneral.png" alt="Directora Académica">
+        <img loading="lazy" src="assets/directivos/direcciongeneral.png" alt="Directora Académica">
         <h3>Profra. Mariana Sánchez Carrillo</h3>
         <p class="cargo">Directora Académica</p>
       </div>
 
       <div class="miembro">
-        <img src="assets/directivos/direccionprescolar.png" alt="Directora Preescolar">
+        <img loading="lazy" src="assets/directivos/direccionprescolar.png" alt="Directora Preescolar">
         <h3>Lic. Lizeth Hernandez Fabela</h3>
         <p class="cargo">Directora Preescolar</p>
       </div>
