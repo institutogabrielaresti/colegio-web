@@ -1,5 +1,7 @@
 # ColegioWeb
 
+Documentación institucional: [guía de validación](docs/FASE-01-VALIDACION.md) · [cierre de la Fase 01](docs/FASE-01-CIERRE.md).
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
 
 ## Development server

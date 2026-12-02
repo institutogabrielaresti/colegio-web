@@ -2,9 +2,9 @@
 
 ## Estado
 
-**FASE 01 — CANDIDATO INTEGRADO, PENDIENTE DE VALIDACIÓN MANUAL Y SEGURIDAD OPERATIVA.**
+**FASE 01 — INTEGRADA Y PUBLICADA, PENDIENTE DE APROBACIÓN FINAL DEL RESPONSABLE DEL PROYECTO.**
 
-Trabaja desde el worktree `colegio-web-fase01`. La rama incorpora las decisiones descritas en la [reconciliación de la Fase 01.1](FASE-01-RECONCILIACION.md). Antes de publicar, sigue la [guía operativa de seguridad](GUIA-OPERATIVA-SEGURIDAD.md).
+Consulta el [informe de cierre](FASE-01-CIERRE.md) para conocer la versión publicada y los resultados de producción. La [reconciliación](FASE-01-RECONCILIACION.md) describe el candidato validado y la [guía operativa](GUIA-OPERATIVA-SEGURIDAD.md) documenta las tareas de seguridad.
 
 ## Comandos locales
 
