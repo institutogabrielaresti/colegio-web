@@ -1,24 +1,26 @@
 <!-- ========================= -->
 <!-- INSCRIPCIONES -->
 <!-- ========================= -->
-<section class="cta-inscripciones"
-  [style.background-image]="'url(' + bannerImage + ')'">
+@if (mostrarInscripciones) {
+  <section class="cta-inscripciones"
+    [style.background-image]="'url(' + bannerImage + ')'">
 
-  <div class="cta-contenido">
+    <div class="cta-contenido">
 
-    <h2>Inscripciones Abiertas 2026 - 2027</h2>
+      <h2>Inscripciones Abiertas 2026 - 2027</h2>
 
-    <p>
-      Forma parte de nuestra comunidad educativa y construye tu futuro con nosotros.
-    </p>
+      <p>
+        Forma parte de nuestra comunidad educativa y construye tu futuro con nosotros.
+      </p>
 
-    <a routerLink="/contacto" class="cta-btn">
-      Solicitar Información
-    </a>
+      <a routerLink="/contacto" class="cta-btn">
+        Solicitar Información
+      </a>
 
-  </div>
+    </div>
 
-</section>
+  </section>
+}
 
 
 <!-- ========================= -->

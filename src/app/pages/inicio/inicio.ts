@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, exhaustMap, map, of, timer } from 'rxjs';
 import { hojaNoticias } from './fuente-noticias';
 import { Noticia, procesarNoticias } from './noticias';
 
@@ -18,6 +19,7 @@ export class InicioComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly heroImage = 'assets/Edificio_IGA.webp';
+  readonly mostrarInscripciones = false;
   readonly bannerImage = 'assets/fondo-inscripciones.webp';
 
   alianzasEnPausa = false;
@@ -27,23 +29,19 @@ export class InicioComponent {
   constructor() {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
-    this.http.get(hojaNoticias + '?output=csv', {
-      responseType: 'text',
-      timeout: 10000,
-    }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (datos) => {
-        try {
-          this.noticias = procesarNoticias(datos);
-          this.estadoNoticias = 'lista';
-        } catch {
-          this.estadoNoticias = 'error';
-        }
-        this.vista.markForCheck();
-      },
-      error: () => {
-        this.estadoNoticias = 'error';
-        this.vista.markForCheck();
-      },
+    timer(0, 60_000).pipe(
+      exhaustMap(() => this.http.get(hojaNoticias + '?output=csv', {
+        responseType: 'text',
+        timeout: 10000,
+      }).pipe(
+        map(procesarNoticias),
+        catchError(() => of(null)),
+      )),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe((noticias) => {
+      this.noticias = noticias ?? [];
+      this.estadoNoticias = noticias === null ? 'error' : 'lista';
+      this.vista.markForCheck();
     });
   }
 }

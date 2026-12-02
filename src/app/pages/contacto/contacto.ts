@@ -40,7 +40,7 @@ export class ContactoComponent {
     };
 
     emailjs.send(
-      'service_bibcq4y',   // reemplazar
+      'service_7d4l4nr', // Servicio institucional
       'template_mxwz0mf',  // reemplazar
       templateParams,
       'Ig44OmmF4MhDJQc2h'    // reemplazar
