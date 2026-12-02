@@ -1,5 +1,7 @@
 # Fase 01 · Implementación
 
+> Este documento registra la Fase 01 inicial. Para el candidato integrado, consulta la [reconciliación de la Fase 01.1](FASE-01-RECONCILIACION.md).
+
 ## Cambios verificados en el código
 
 | Área | Archivos | Decisión técnica |

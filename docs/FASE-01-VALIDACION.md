@@ -2,9 +2,9 @@
 
 ## Estado
 
-**FASE 01 — PENDIENTE DE VALIDACIÓN DEL RESPONSABLE DEL PROYECTO.**
+**FASE 01 — CANDIDATO INTEGRADO, PENDIENTE DE VALIDACIÓN MANUAL Y SEGURIDAD OPERATIVA.**
 
-Trabaja desde el worktree `colegio-web-fase01`. La rama representa el commit auditado con las correcciones integradas. Revisa las diferencias con el checkout original antes de aprobar un candidato de publicación.
+Trabaja desde el worktree `colegio-web-fase01`. La rama incorpora las decisiones descritas en la [reconciliación de la Fase 01.1](FASE-01-RECONCILIACION.md). Antes de publicar, sigue la [guía operativa de seguridad](GUIA-OPERATIVA-SEGURIDAD.md).
 
 ## Comandos locales
 
@@ -30,7 +30,7 @@ El comando real es `npm run sync-calendar`. Requiere `GOOGLE_CALENDAR_ICS_URL` e
 
 | Comprobación | Acción y resultado esperado |
 | --- | --- |
-| Inicio y navegación | Abrir cada ruta y recargar directamente. Confirmar hero, inscripción según campaña autorizada, alianzas, CTA, pie, foco visible y acceso al contenido con Tab. |
+| Inicio y navegación | Abrir cada ruta y recargar directamente. Confirmar hero, sección de inscripciones oculta, alianzas, CTA del hero, pie, foco visible y acceso al contenido con Tab. |
 | Calendario en escritorio | Con ratón, pasar por un día con eventos y comprobar títulos, incluidos varios eventos para una fecha. Con teclado, abrir el widget, avanzar con Tab, activar un día con Enter y salir con Escape. |
 | Calendario móvil | Abrir el menú y tocar un día marcado. Repetir toque para cerrar, seleccionar otro día y cambiar de mes. Probar horizontal y vertical, días extremos, transición diciembre–enero y accesibilidad del iframe. |
 | Fechas | Revisar un mes de 28 días y uno bisiesto, la alineación desde lunes y el resaltado del día actual en el huso escolar. |
@@ -60,4 +60,4 @@ npx --no-install ng deploy --no-build --dir=dist/colegio-web/browser --branch=gh
 - Navegación directa y por enlaces, descarga de recursos y ausencia de desbordamiento en la matriz medida.
 - Calendario compacto usable con ratón, teclado y toque, y noticias actualizables desde Google Sheets.
 - Contacto validado mediante simulación, con confirmación de configuración institucional antes de publicar.
-- Credenciales históricas gestionadas, autorizaciones de imágenes revisadas y cambios locales reconciliados.
+- Credenciales históricas gestionadas, autorizaciones de imágenes revisadas y fuente editorial y EmailJS confirmados por sus responsables.
